@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>World Cup Assistant — Project Flow</title>
+<style>
+@page { size: 840px 1490px; margin: 0; }
+html, body { margin: 0; background: #f6f8fa; }
+svg { display: block; margin: 0 auto; max-width: 100%; height: auto; font-family: "Segoe UI", Arial, sans-serif; }
+.h1 { font-size: 22px; font-weight: 700; fill: #157248; text-anchor: middle; }
+.sub { font-size: 13px; fill: #6b7280; text-anchor: middle; }
+.ph { font-size: 16px; font-weight: 700; fill: #111827; }
+.ps { font-size: 12px; fill: #6b7280; }
+.bt { font-size: 13px; font-weight: 700; fill: #111827; text-anchor: middle; }
+.b { font-size: 12px; fill: #374151; text-anchor: middle; }
+.lbl { font-size: 11.5px; font-style: italic; fill: #4b5563; }
+.leg { font-size: 12px; fill: #374151; }
+.lblb { font-size: 11.5px; font-weight: 700; fill: #4b5563; }
+</style></head><body>
+<svg viewBox="0 0 840 1490" width="840" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs>
+<text x="420.0" y="44" class="h1">FIFA World Cup Knowledge Assistant — Project Flow</text>
+<text x="420.0" y="68" class="sub">Multi-agent RAG with conversation memory · LangChain · FAISS · Groq · Streamlit</text>
+<rect x="16" y="88" width="808" height="596" rx="14" fill="#ffffff" stroke="#cfd6dd" stroke-width="1.4"/>
+<text x="36" y="118" class="ph">Phase 1 · Build the knowledge base</text>
+<text x="36" y="138" class="ps">Runs once: scrape.py, then build_index.py</text>
+<rect x="310.0" y="150" width="220" height="46" rx="9" fill="#e6eefb" stroke="#1f5fbf" stroke-width="1.6"/>
+<text x="420.0" y="178.0" class="b">English Wikipedia (1930–2026)</text>
+<path d="M420.0,196 L420.0,226" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="220.0" y="228" width="400" height="58" rx="9" fill="#e8f3ee" stroke="#157248" stroke-width="1.6"/>
+<text x="420.0" y="246.0" class="bt">scrape.py</text>
+<text x="420.0" y="262.0" class="b">requests + MediaWiki API (article text)</text>
+<text x="420.0" y="278.0" class="b">pandas.read_html (finals + top scorers tables)</text>
+<path d="M330.0,286 L240,330" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M510.0,286 L600,330" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="110" y="332" width="260" height="58" rx="9" fill="#e8f3ee" stroke="#157248" stroke-width="1.6"/>
+<text x="240.0" y="358.0" class="bt">23 PDFs  ·  data/pdfs</text>
+<text x="240.0" y="374.0" class="b">one per tournament, 204 pages (fpdf2)</text>
+<rect x="470" y="332" width="260" height="58" rx="9" fill="#e8f3ee" stroke="#157248" stroke-width="1.6"/>
+<text x="600.0" y="358.0" class="bt">Results table  ·  23 rows</text>
+<text x="600.0" y="374.0" class="b">results CSV uploaded to Google Sheets</text>
+<path d="M240,390 L240,420" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M600,390 L600,420" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="110" y="422" width="260" height="92" rx="9" fill="#e8f3ee" stroke="#157248" stroke-width="1.6"/>
+<text x="240.0" y="441.0" class="bt">build_index.py · PDFs</text>
+<text x="240.0" y="457.0" class="b">pypdf reads the text</text>
+<text x="240.0" y="473.0" class="b">RecursiveCharacterTextSplitter</text>
+<text x="240.0" y="489.0" class="b">800 chars, 120 overlap</text>
+<text x="240.0" y="505.0" class="b">+ [tournament] label → 987 chunks</text>
+<rect x="470" y="422" width="260" height="92" rx="9" fill="#e8f3ee" stroke="#157248" stroke-width="1.6"/>
+<text x="600.0" y="441.0" class="bt">build_index.py · Sheet</text>
+<text x="600.0" y="457.0" class="b">pandas reads the CSV export link</text>
+<text x="600.0" y="473.0" class="b">(no Google API key)</text>
+<text x="600.0" y="489.0" class="b">1 text doc per row + full table</text>
+<text x="600.0" y="505.0" class="b">→ 24 docs</text>
+<path d="M240,514 L360.0,546" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M600,514 L480.0,546" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="250.0" y="548" width="340" height="50" rx="9" fill="#e8f3ee" stroke="#157248" stroke-width="1.6"/>
+<text x="420.0" y="570.0" class="bt">Embed · bge-small-en-v1.5</text>
+<text x="420.0" y="586.0" class="b">384 numbers per chunk, runs on the laptop</text>
+<path d="M420.0,598 L420.0,614" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M290.0,622 v44 a130.0,8 0 0 0 260,0 v-44" fill="#eceff3" stroke="#4b5563" stroke-width="1.6"/>
+<ellipse cx="420.0" cy="622" rx="130.0" ry="8" fill="#dde2e8" stroke="#4b5563" stroke-width="1.6"/>
+<text x="420.0" y="645.0" class="bt">FAISS vector database</text>
+<text x="420.0" y="661.0" class="b">1,011 vectors saved in index/</text>
+<rect x="16" y="712" width="808" height="584" rx="14" fill="#ffffff" stroke="#cfd6dd" stroke-width="1.4"/>
+<text x="36" y="742" class="ph">Phase 2 · Answer a question with a team of agents</text>
+<text x="36" y="762" class="ps">Runs for every message: app.py → assistant.py ask() → agents.py</text>
+<rect x="290" y="776" width="260" height="50" rx="9" fill="#e6eefb" stroke="#1f5fbf" stroke-width="1.6"/>
+<text x="420.0" y="796" class="bt">Streamlit chat page (app.py)</text>
+<text x="420.0" y="812" class="b">you type a question</text>
+<path d="M420,826 L420,850" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="275" y="852" width="290" height="82" rx="9" fill="#fdebd9" stroke="#c2610f" stroke-width="1.6"/>
+<text x="420.0" y="872" class="bt">① Router agent · gpt-oss-20b</text>
+<text x="420.0" y="888" class="b">rewrites the follow-up with memory:</text>
+<text x="420.0" y="904" class="b">&quot;they&quot; → &quot;Spain&quot;, &quot;that year&quot; → 2010</text>
+<text x="420.0" y="920" class="b">picks STATS, RESEARCH or CHAT (Pydantic)</text>
+<rect x="610" y="846" width="190" height="98" rx="9" fill="#e8f3ee" stroke="#157248" stroke-width="1.6"/>
+<text x="705.0" y="866" class="bt">⑤ Memory</text>
+<text x="705.0" y="882" class="b">buffer: whole chat</text>
+<text x="705.0" y="898" class="b">summary: last 6 msgs</text>
+<text x="705.0" y="914" class="b">+ summary (Groq LLM)</text>
+<text x="705.0" y="930" class="b">ChatMemory</text>
+<path d="M610,893 L569,893" fill="none" stroke="#c2610f" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<text x="589" y="884" class="lbl" text-anchor="middle">history</text>
+<path d="M360,934 L160,966" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M420,934 L420,966" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M480,934 L680,966" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="232" y="940" class="lblb" text-anchor="middle">STATS</text>
+<text x="428" y="954" class="lblb">RESEARCH</text>
+<text x="590" y="947" class="lblb" text-anchor="middle">CHAT</text>
+<rect x="40" y="968" width="220" height="98" rx="9" fill="#fdebd9" stroke="#c2610f" stroke-width="1.6"/>
+<text x="150.0" y="988" class="bt">② Stats agent</text>
+<text x="150.0" y="1004" class="b">gpt-oss-120b</text>
+<text x="150.0" y="1020" class="b">results table (Google Sheet)</text>
+<text x="150.0" y="1036" class="b">pandas pre-computes counts:</text>
+<text x="150.0" y="1052" class="b">titles, finals, hosts</text>
+<rect x="310" y="968" width="220" height="98" rx="9" fill="#fdebd9" stroke="#c2610f" stroke-width="1.6"/>
+<text x="420.0" y="988" class="bt">② Research agent</text>
+<text x="420.0" y="1004" class="b">gpt-oss-120b</text>
+<text x="420.0" y="1020" class="b">FAISS finds the 8 closest chunks</text>
+<text x="420.0" y="1036" class="b">answers ONLY from them,</text>
+<text x="420.0" y="1052" class="b">else explains what is missing</text>
+<rect x="580" y="968" width="220" height="98" rx="9" fill="#fdebd9" stroke="#c2610f" stroke-width="1.6"/>
+<text x="690.0" y="988" class="bt">② Guide agent</text>
+<text x="690.0" y="1004" class="b">gpt-oss-120b</text>
+<text x="690.0" y="1020" class="b">greetings, what can you do?</text>
+<text x="690.0" y="1036" class="b">questions about this chat</text>
+<text x="690.0" y="1052" class="b">off-topic → explains its scope</text>
+<path d="M260,1046 L306,1046" fill="none" stroke="#c2610f" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<path d="M580,1046 L534,1046" fill="none" stroke="#c2610f" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+<text x="285" y="1038" class="lbl" text-anchor="middle">handoff</text>
+<text x="555" y="1038" class="lbl" text-anchor="middle">handoff</text>
+<path d="M150,1066 L150,1135 L271,1135" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M420,1066 L420,1098" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="275" y="1100" width="290" height="82" rx="9" fill="#fdebd9" stroke="#c2610f" stroke-width="1.6"/>
+<text x="420.0" y="1120" class="bt">③ Reviewer agent · qwen3.8-27b</text>
+<text x="420.0" y="1136" class="b">checks names, years and scores</text>
+<text x="420.0" y="1152" class="b">against the evidence</text>
+<text x="420.0" y="1168" class="b">APPROVED, or a corrected answer</text>
+<text x="160" y="1128" class="lbl">evidence + draft</text>
+<path d="M420,1182 L420,1206" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="290" y="1208" width="260" height="50" rx="9" fill="#e6eefb" stroke="#1f5fbf" stroke-width="1.6"/>
+<text x="420.0" y="1228" class="bt">④ Answer shown</text>
+<text x="420.0" y="1244" class="b">agent trail + sources (How I found this)</text>
+<path d="M690,1066 L690,1226 L554,1226" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="698" y="1150" class="lbl">no evidence →</text>
+<text x="698" y="1165" class="lbl">no review</text>
+<path d="M550,1248 L812,1248 L812,895 L804,895" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="770" y="1242" class="lbl" text-anchor="middle">save Q + A</text>
+<path d="M290,1233 L248,1233" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="269" y="1226" class="lbl" text-anchor="middle">save</text>
+<path d="M44,1210 v58 a100.0,8 0 0 0 200,0 v-58" fill="#eceff3" stroke="#4b5563" stroke-width="1.6"/>
+<ellipse cx="144.0" cy="1210" rx="100.0" ry="8" fill="#dde2e8" stroke="#4b5563" stroke-width="1.6"/>
+<text x="144.0" y="1232" class="bt">Saved chats</text>
+<text x="144.0" y="1249" class="b">chats/*.json</text>
+<text x="144.0" y="1265" class="b">reopen from Previous chats</text>
+<rect x="16" y="1316" width="808" height="124" rx="14" fill="#ffffff" stroke="#cfd6dd" stroke-width="1.4"/>
+<text x="36" y="1346" class="ph">Testing · evaluate.py</text>
+<text x="36" y="1366" class="ps">31 questions + a 5-turn memory conversation, results in eval/results/ · v1 single pipeline: 23/23 correct, 5/5 memory</text>
+<rect x="36" y="1378" width="183" height="48" rx="9" fill="#e8f3ee" stroke="#157248" stroke-width="1.6"/>
+<text x="127.5" y="1398" class="bt">Answer accuracy</text>
+<text x="127.5" y="1414" class="b">expected fact in the answer</text>
+<rect x="231" y="1378" width="183" height="48" rx="9" fill="#fdebd9" stroke="#c2610f" stroke-width="1.6"/>
+<text x="322.5" y="1398" class="bt">Retrieval + relevance</text>
+<text x="322.5" y="1414" class="b">evidence hit · LLM judge 1–5</text>
+<rect x="426" y="1378" width="183" height="48" rx="9" fill="#e8f3ee" stroke="#157248" stroke-width="1.6"/>
+<text x="517.5" y="1398" class="bt">Router + handoffs</text>
+<text x="517.5" y="1414" class="b">right agent picked / reached</text>
+<rect x="621" y="1378" width="183" height="48" rx="9" fill="#fdebd9" stroke="#c2610f" stroke-width="1.6"/>
+<text x="712.5" y="1398" class="bt">Reviewer fixes</text>
+<text x="712.5" y="1414" class="b">drafts it corrected</text>
+<rect x="70" y="1456" width="16" height="14" rx="3" fill="#e8f3ee" stroke="#157248" stroke-width="1.4"/>
+<text x="92" y="1468" class="leg">Runs on the laptop</text>
+<rect x="250" y="1456" width="16" height="14" rx="3" fill="#fdebd9" stroke="#c2610f" stroke-width="1.4"/>
+<text x="272" y="1468" class="leg">Groq LLM call / agent</text>
+<rect x="450" y="1456" width="16" height="14" rx="3" fill="#eceff3" stroke="#4b5563" stroke-width="1.4"/>
+<text x="472" y="1468" class="leg">Saved on disk</text>
+<rect x="630" y="1456" width="16" height="14" rx="3" fill="#e6eefb" stroke="#1f5fbf" stroke-width="1.4"/>
+<text x="652" y="1468" class="leg">Input / output</text>
+</svg></body></html>

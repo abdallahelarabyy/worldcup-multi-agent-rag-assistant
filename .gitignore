@@ -1,0 +1,16 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets: never commit your Groq key
+.env
+
+# Saved chats (personal history from the app)
+chats/
+
+# Large / local-only files
+*.mp4
+backups/
+.streamlit/secrets.toml

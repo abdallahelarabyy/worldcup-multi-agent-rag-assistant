@@ -1,0 +1,24 @@
+﻿category,question,expected,answer,correct,retrieved,relevance_1to5
+winner (sheet),Who won the 1930 FIFA World Cup?,Uruguay,Uruguay won the 1930 FIFA World Cup.,True,True,5
+top scorer (sheet),Who was the top scorer at the 1930 World Cup?,Stábile,"The top scorer of the 1930 World Cup was **Guillermo Stábile**, who scored 8 goals.",True,True,5
+winner (sheet),Who won the 1934 FIFA World Cup?,Italy,Italy won the 1934 FIFA World Cup.,True,True,5
+top scorer (sheet),Who was the top scorer at the 1934 World Cup?,Nejedlý,"The top scorer at the 1934 World Cup was **Oldřich Nejedlý**, who scored 5 goals.",True,True,5
+winner (sheet),Who won the 1970 FIFA World Cup?,Brazil,Brazil won the 1970 FIFA World Cup.,True,True,5
+top scorer (sheet),Who was the top scorer at the 1970 World Cup?,Müller,"The top scorer at the 1970 World Cup was **Gerd Müller**, who scored **10 goals**.",True,True,5
+winner (sheet),Who won the 1974 FIFA World Cup?,West Germany,West Germany won the 1974 FIFA World Cup.,True,True,5
+top scorer (sheet),Who was the top scorer at the 1974 World Cup?,Lato,"The top scorer at the 1974 World Cup was **Grzegorz Lato** of Poland, who scored **7 goals**.",True,True,5
+winner (sheet),Who won the 1986 FIFA World Cup?,Argentina,"Argentina won the 1986 FIFA World Cup, defeating West Germany 3–2 in the final.",True,True,5
+top scorer (sheet),Who was the top scorer at the 1986 World Cup?,Lineker,"The top scorer (Golden Boot winner) at the 1986 World Cup was **Gary Lineker**, who scored **6 goals**.",True,True,5
+winner (sheet),Who won the 1990 FIFA World Cup?,West Germany,West Germany won the 1990 FIFA World Cup.,True,True,5
+top scorer (sheet),Who was the top scorer at the 1990 World Cup?,Schillaci,"The top scorer at the 1990 World Cup was **Salvatore Schillaci** of Italy, who scored **6 goals**.",True,True,5
+winner (sheet),Who won the 1998 FIFA World Cup?,France,France won the 1998 FIFA World Cup.,True,True,5
+top scorer (sheet),Who was the top scorer at the 1998 World Cup?,Šuker,"The top scorer (Golden Boot winner) at the 1998 FIFA World Cup was **Davor Šuker**, who scored **6 goals**.",True,True,5
+winner (sheet),Who won the 2006 FIFA World Cup?,Italy,Italy won the 2006 FIFA World Cup.,True,True,5
+top scorer (sheet),Who was the top scorer at the 2006 World Cup?,Klose,"The top scorer (Golden Boot winner) at the 2006 World Cup was **Miroslav Klose**, who scored **5 goals**.",True,True,5
+detail (pdf),What was the official match ball of the 2010 World Cup?,Jabulani,The official match ball for the 2010 FIFA World Cup was the **Adidas Jabulani**.,True,True,5
+detail (pdf),Who scored the winning goal in the 2014 World Cup final?,Götze,Mario Götze scored the winning goal in the 2014 World Cup final.,True,True,5
+detail (pdf),What was the official mascot of the 2014 World Cup?,Fuleco,The official mascot of the 2014 FIFA World Cup was **“Fuleco.”**,True,True,5
+detail (pdf),Which team lost 7–1 to Germany in the 2014 semi-final?,Brazil,Brazil lost 7–1 to Germany in the 2014 World Cup semi‑final.,True,True,5
+detail (pdf),Who won the Golden Ball award at the 2022 World Cup?,Messi,Lionel Messi won the Golden Ball (best player) award at the 2022 FIFA World Cup.,True,True,5
+detail (pdf),Which two countries co-hosted the 2002 World Cup?,"Korea, Japan",The 2002 FIFA World Cup was co‑hosted by **South Korea and Japan**.,True,True,5
+detail (pdf),How many teams took part in the 2026 World Cup?,48,The 2026 FIFA World Cup featured **48 teams**.,True,True,5

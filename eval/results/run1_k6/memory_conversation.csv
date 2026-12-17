@@ -1,0 +1,11 @@
+﻿memory,turn,question,rewritten_as,expected,answer,correct,summary_in_use
+buffer,1,Who won the 2010 World Cup?,Who won the 2010 World Cup?,Spain,Spain won the 2010 World Cup.,True,False
+buffer,2,Who did they beat in the final?,Who did Spain beat in the final of the 2010 World Cup?,Netherlands,Spain beat the Netherlands 1–0 in the final.,True,False
+buffer,3,Who scored the goal that won it?,Who scored the winning goal in the 2010 FIFA World Cup final?,Iniesta,Andrés Iniesta scored the winning goal in extra time.,True,False
+buffer,4,And who won the tournament four years later?,"Who won the FIFA World Cup four years later, in 2014?",Germany,Germany won the 2014 FIFA World Cup.,True,False
+buffer,5,What was the first question I asked you?,What was the first question I asked you in this conversation?,2010,Your first question was: “Who won the 2010 World Cup?”,True,False
+summary,1,Who won the 2010 World Cup?,Who won the 2010 World Cup?,Spain,Spain won the 2010 World Cup.,True,False
+summary,2,Who did they beat in the final?,Who did Spain beat in the final of the 2010 World Cup?,Netherlands,Spain beat the Netherlands 1–0 in the final.,True,False
+summary,3,Who scored the goal that won it?,Who scored the winning goal in the 2010 FIFA World Cup final?,Iniesta,Andrés Iniesta scored the winning goal in extra time.,True,False
+summary,4,And who won the tournament four years later?,"Who won the FIFA World Cup four years later, in 2014?",Germany,"Germany won the tournament four years later, in 2014.",True,True
+summary,5,What was the first question I asked you?,What was the first question I asked you?,2010,Your first question in this conversation was: “Who did they beat in the final?”,False,True

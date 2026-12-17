@@ -1,0 +1,17 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "questions": 23,
+  "answer_accuracy": 1.0,
+  "retrieval_hit_rate": 1.0,
+  "avg_relevance_1to5": 5.0,
+  "accuracy_by_category": {
+    "detail (pdf)": 1.0,
+    "top scorer (sheet)": 1.0,
+    "winner (sheet)": 1.0
+  },
+  "memory_followups_correct": {
+    "buffer": "5/5",
+    "summary": "5/5"
+  }
+}
